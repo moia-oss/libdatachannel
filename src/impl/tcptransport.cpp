@@ -167,7 +167,9 @@ void TcpTransport::resolve() {
 		hints.ai_family = AF_UNSPEC;
 		hints.ai_socktype = SOCK_STREAM;
 		hints.ai_protocol = IPPROTO_TCP;
+#ifdef AI_ADDRCONFIG
 		hints.ai_flags = AI_ADDRCONFIG;
+#endif
 
 		struct addrinfo *result = nullptr;
 		if (getaddrinfo(mHostname.c_str(), mService.c_str(), &hints, &result))
