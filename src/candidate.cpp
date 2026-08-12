@@ -156,7 +156,9 @@ bool Candidate::resolve(ResolveMode mode) {
 	// Try to resolve the node and service
 	struct addrinfo hints = {};
 	hints.ai_family = AF_UNSPEC;
+#ifdef AI_ADDRCONFIG
 	hints.ai_flags = AI_ADDRCONFIG;
+#endif
 	if (mTransportType == TransportType::Udp) {
 		hints.ai_socktype = SOCK_DGRAM;
 		hints.ai_protocol = IPPROTO_UDP;
